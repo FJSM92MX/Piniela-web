@@ -1,0 +1,116 @@
+/* Piniela · página del Reto Clausura 2027.
+   Va en /assets/reto.css. Usa las variables y la letra de /assets/sitio.css; no repite cabecera ni pie.
+   Sin degradados, sin mayúsculas espaciadas, sin peso 800, sin íconos de texto. */
+
+.pg-reto .c { width: 90%; max-width: 1080px; margin: 0 auto; }
+.pg-reto .bloque { padding: 48px 0; background: #fff; }
+.pg-reto .bloque.claro { background: var(--claro); }
+.pg-reto .bloque.menta { background: #e9f6ee; }
+.pg-reto h2 { font-family: var(--condensada); font-size: 34px; line-height: 1.2em; padding-bottom: 14px; }
+.pg-reto h3 { font-size: 20px; padding-bottom: 6px; }
+.pg-reto p, .pg-reto li { font-size: 16px; line-height: 1.6em; }
+.pg-reto .intro { font-size: 18px; max-width: 760px; }
+
+/* Entrada */
+.pg-reto .heroe { background: var(--verde-oscuro); color: #fff; padding: 44px 0 40px; }
+.pg-reto .heroe h1 { color: #fff; font-family: var(--condensada); font-size: 44px; line-height: 1.1em; padding-bottom: 12px; }
+.pg-reto .heroe .lema { color: #fff; font-size: 22px; line-height: 1.4em; font-weight: 600; }
+.pg-reto .heroe p { color: #fff; }
+.pg-reto .heroe .premio-linea { font-size: 19px; font-weight: 700; background: #fff; color: var(--verde-oscuro); border-radius: 16px; padding: 14px 18px; margin: 6px 0 18px; display: block; max-width: 560px; }
+.pg-reto .heroe .acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 4px 0 18px; }
+.pg-reto .heroe .insignias { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pg-reto .heroe .insignias img { height: 52px; width: auto; }
+.pg-reto .heroe .reloj { font-size: 16px; font-weight: 700; padding-top: 14px; }
+.pg-reto .heroe .reloj-nota { font-size: 13px; color: #d7efe1; padding-top: 2px; }
+.pg-reto .heroe .corta { font-size: 13px; line-height: 1.5em; color: #d7efe1; max-width: 640px; padding-top: 14px; }
+.pg-reto .boton.grande { font-size: 20px; padding: 12px 34px; }
+.pg-reto .heroe .boton.blanco, .pg-reto .cierre .boton.blanco { color: var(--verde-oscuro); }
+
+/* Tarjetas */
+.pg-reto .tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pg-reto .tarjeta-r { background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; padding: 20px; box-shadow: 0 7px 10px rgba(0, 0, 0, 0.08); }
+.pg-reto .tarjeta-r h3 { color: var(--verde-oscuro); }
+.pg-reto .tarjeta-r p { padding-bottom: 0; }
+
+/* Premio */
+.pg-reto .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.pg-reto .escala { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: 0; }
+.pg-reto .escala th, .pg-reto .escala td { border: 0; background: #fff; padding: 12px 16px; font-size: 17px; }
+.pg-reto .escala th { font-weight: 500; color: var(--texto); border-radius: 999px 0 0 999px; }
+.pg-reto .escala td { font-weight: 700; color: var(--verde-oscuro); text-align: right; border-radius: 0 999px 999px 0; }
+.pg-reto .escala tr.tope th, .pg-reto .escala tr.tope td { background: var(--menta-claro); }
+.pg-reto .cuenta { background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; padding: 18px 20px; margin-top: 16px; }
+.pg-reto .cuenta p { padding-bottom: 4px; font-size: 16px; }
+.pg-reto .cuenta .fecha { font-size: 13px; color: #6e7375; }
+.pg-reto .reglas-cortas { padding: 0 0 0 1.1em; margin: 0; }
+.pg-reto .reglas-cortas li { padding-bottom: 6px; }
+
+/* Pasos */
+.pg-reto .pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pg-reto .pasos li { counter-increment: paso; background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; padding: 20px; position: relative; }
+.pg-reto .pasos li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--verde-oscuro); color: #fff; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.pg-reto .pasos h3 { color: var(--titulo); }
+.pg-reto .pasos p { padding-bottom: 10px; }
+.pg-reto .pasos .insignias { display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-reto .pasos .insignias img { height: 44px; width: auto; }
+
+/* Puntos */
+.pg-reto .puntos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 22px; }
+.pg-reto .punto { background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; padding: 18px 20px; }
+.pg-reto .punto .n { font-family: var(--condensada); font-weight: 700; font-size: 52px; line-height: 1em; color: var(--verde-oscuro); display: block; padding-bottom: 6px; }
+.pg-reto .punto p { padding-bottom: 0; }
+.pg-reto .ejemplo { background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; padding: 20px; }
+.pg-reto .ejemplo table { margin: 10px 0 0; }
+.pg-reto .ejemplo th { background: var(--claro); font-weight: 700; color: var(--titulo); }
+.pg-reto .ejemplo td.pts { font-weight: 700; color: var(--verde-oscuro); white-space: nowrap; }
+
+/* Fechas */
+.pg-reto .fechas { width: 100%; margin: 0; }
+.pg-reto .fechas th { width: 34%; background: var(--claro); font-weight: 700; color: var(--titulo); }
+.pg-reto .fechas td, .pg-reto .fechas th { padding: 12px 14px; font-size: 16px; }
+
+/* Preguntas */
+.pg-reto .plegable p { padding-bottom: 8px; }
+
+/* Cierre */
+.pg-reto .cierre { background: var(--verde-oscuro); color: #fff; padding: 44px 0; text-align: center; }
+.pg-reto .cierre h2, .pg-reto .cierre p { color: #fff; }
+.pg-reto .cierre .insignias { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding-top: 18px; }
+.pg-reto .cierre .insignias img { height: 52px; width: auto; }
+.pg-reto .cierre .deslinde { font-size: 13px; color: #d7efe1; max-width: 680px; margin: 18px auto 0; }
+
+.pg-reto .sep { padding-top: 10px; }
+.pg-reto .heroe .corta a, .pg-reto .cierre .deslinde a { color: #fff; text-decoration: underline; }
+.pg-reto .cierre-boton { padding-top: 16px; }
+
+/* Bases */
+.pg-reto .bases { font-size: 15px; }
+.pg-reto .bases h2 { padding-bottom: 6px; }
+.pg-reto .bases .quien { font-size: 14px; color: #6e7375; padding-bottom: 16px; }
+.pg-reto .bases ol { list-style: none; margin: 0; padding: 0; }
+.pg-reto .bases ol > li { padding: 14px 0; border-top: 1px solid #e2e2e2; font-size: 15px; line-height: 1.55em; }
+.pg-reto .bases ol > li > h3 { font-size: 16px; padding-bottom: 4px; color: var(--verde-oscuro); }
+.pg-reto .bases ul { margin: 0; padding: 0 0 6px 1.2em; line-height: 1.55em; }
+.pg-reto .bases li li { font-size: 15px; padding-bottom: 3px; }
+.pg-reto .bases p { font-size: 15px; padding-bottom: 6px; }
+
+
+.pg-reto :target { scroll-margin-top: 20px; }
+
+@media (max-width: 980px) {
+	.pg-reto .tarjetas, .pg-reto .pasos, .pg-reto .puntos { grid-template-columns: minmax(0, 1fr); }
+	.pg-reto .dos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+	.pg-reto .bloque { padding: 34px 0; }
+	.pg-reto .heroe { padding: 30px 0 28px; }
+	.pg-reto .heroe h1 { font-size: 34px; }
+	.pg-reto .heroe .lema { font-size: 19px; }
+	.pg-reto .heroe .premio-linea { font-size: 17px; }
+	.pg-reto h2 { font-size: 28px; }
+	.pg-reto .intro { font-size: 17px; }
+	.pg-reto .escala th, .pg-reto .escala td { font-size: 15px; padding: 10px 12px; }
+	.pg-reto .fechas th, .pg-reto .fechas td { display: block; width: 100%; }
+	.pg-reto .fechas th { border-bottom: 0; padding-bottom: 2px; }
+	.pg-reto .boton.grande { display: block; text-align: center; width: 100%; }
+}
