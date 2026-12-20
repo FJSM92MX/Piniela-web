@@ -112,6 +112,24 @@ a:hover { color: var(--tinta); }
 .pie a { color: var(--verde-oscuro); text-decoration: none; font-weight: 600; }
 .pie a:hover { text-decoration: underline; }
 
+/* Invitación con enlace inteligente (borrador 20-dic-2026) */
+.invitacion .antetitulo { font-size: 0.9rem; font-weight: 600; color: var(--gris); margin: 0 0 2px; }
+.invitacion .sub { color: var(--gris); margin: 0 0 12px; }
+.invitacion .premio-j { background: var(--suave); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 14px; margin: 4px 0 8px; color: var(--verde-oscuro); font-size: 1.05rem; }
+.invitacion .abrir { margin: 14px 0 6px; }
+.boton.grande-j { font-size: 1.15rem; padding: 15px 28px; min-width: 280px; box-shadow: 0 6px 14px rgba(24, 84, 51, 0.18); }
+.estado-apertura { font-weight: 600; color: var(--verde-oscuro); margin: 10px 0 0; }
+.aviso-social { background: #fff3e0; color: #7a5000; border-radius: 12px; padding: 8px 12px; }
+.qrs { display: flex; justify-content: center; gap: 18px; margin: 10px 0 4px; }
+.qrs figure { margin: 0; }
+.qrs img { width: 120px; height: 120px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+.qrs figcaption { font-size: 0.85rem; font-weight: 600; color: var(--verde-oscuro); }
+.qr-reto { margin: 8px auto 4px; }
+.qr-reto .qr-svg { display: block; margin: 0 auto 6px; border: 1px solid var(--linea); border-radius: 14px; }
+.opciones ol { margin: 0; padding-left: 22px; }
+.opciones ol li { margin-bottom: 8px; }
+.pasos-j li strong { color: var(--verde-oscuro); }
+
 [hidden] { display: none !important; }
 
 @media (max-width: 480px) {
@@ -119,4 +137,5 @@ a:hover { color: var(--tinta); }
 	.contenido h1, .invitacion h1 { font-size: 1.45rem; }
 	.tarjeta { padding: 22px 16px; border-radius: 14px; }
 	.tiendas .boton { width: 100%; }
+	.boton.grande-j { width: 100%; min-width: 0; }
 }
