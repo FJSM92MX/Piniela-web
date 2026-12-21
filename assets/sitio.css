@@ -346,6 +346,19 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 .pg-inicio .s13 .marca-ejemplo { max-width: 920px; margin: 10px auto 20px !important; }
 .pg-inicio .s13 .marca-ejemplo img { box-shadow: 0 7px 10px rgba(0, 0, 0, 0.15); }
 .pg-inicio .s13 .marca-ejemplo p { color: #fff; }
+/* Piniela Web en la portada (WEB-PROMO-01, 21-dic-2026): misma tarjeta, cápsula, botón y números del Reto; sin degradados */
+.web-tarjeta { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: center; background: var(--claro); border: 1px solid #e2efe8; border-radius: 18px; padding: 40px 44px; font-size: 18px; line-height: 1.6em; color: #6e7375; }
+.web-tarjeta h2 { font-family: var(--condensada); font-weight: 700; font-size: 46px; line-height: 1.15em; color: #131214; }
+.web-lead { font-size: 20px; color: #131214; }
+.web-pasos-caja { background: #fff; border: 1px solid #e9e9e9; border-radius: 18px; box-shadow: 0 7px 10px rgba(0, 0, 0, 0.08); padding: 26px 24px 18px; }
+.web-pasos-caja h3 { font-size: 20px; line-height: 1.3em; color: var(--verde-oscuro); padding-bottom: 14px; }
+.web-pasos { list-style: none; margin: 0; padding: 0; counter-reset: webpaso; }
+.web-pasos li { counter-increment: webpaso; position: relative; padding: 0 0 12px 40px; min-height: 28px; font-size: 16px; line-height: 1.5em; }
+.web-pasos li::before { content: counter(webpaso); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--verde-oscuro); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.web-pasos strong { color: var(--verde-oscuro); }
+.web-insignias { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0 12px; }
+.web-insignias img { height: 44px; width: auto; }
+.web-nota { font-size: 14px; line-height: 1.5em; padding-bottom: 0; }
 
 /* ---------- Empresas (plantilla de página con barra lateral, como estaba) ---------- */
 .con-lateral { display: flex; gap: 0; padding-top: 58px; position: relative; }
@@ -498,6 +511,8 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 	.diapositiva h2 { font-size: 30px; }
 	.pg-soporte .t0 h2 { font-size: 30px; }
 	.reto-tarjeta { padding: 28px 22px; }
+	.web-tarjeta { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 22px; }
+	.web-tarjeta h2 { font-size: 30px; }
 	.reto-tarjeta h2, .pg-empresas .s-marca-ve h2, .pg-empresas .s-incluye h2 { font-size: 30px; }
 	.premio { font-size: 22px; }
 	.premio span { font-size: 17px; }
