@@ -330,8 +330,11 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 .reto-tarjeta h2 { font-family: var(--condensada); font-weight: 700; font-size: 46px; line-height: 1.15em; color: #131214; }
 .capsula { display: inline-block; background: var(--menta-claro); color: var(--verde-oscuro); font-weight: 700; font-size: 15px; line-height: 1.4em; padding: 4px 14px !important; border-radius: 999px; margin-bottom: 14px; }
 .reto-lead { font-size: 20px; color: #131214; }
-.premio { font-size: 26px; line-height: 1.35em; color: #131214; font-weight: 700; padding: 6px 0 18px !important; }
-.premio span { display: block; font-size: 19px; font-weight: 500; color: #6e7375; padding-top: 6px; }
+.premio { font-size: 30px; line-height: 1.3em; color: #131214; font-weight: 700; padding: 6px 0 12px !important; }
+.premio .junto { white-space: nowrap; }
+@media (max-width: 359px) { .premio .junto { white-space: normal; } }
+.premio-gratis { display: inline-block; background: var(--menta-claro); color: var(--verde-oscuro); font-size: 22px; line-height: 1.35em; font-weight: 700; padding: 8px 16px !important; border-radius: 12px; text-wrap: balance; }
+.premio-condicion { font-size: 19px; line-height: 1.45em; font-weight: 500; color: #6e7375; padding: 10px 0 18px !important; }
 .botones { padding-bottom: 0 !important; }
 .botones .boton { margin: 0 10px 10px 0; font-size: 18px; font-weight: 700; padding: 10px 26px; }
 .boton.verde { background-color: #2e7a5e; color: #fff; }
@@ -499,8 +502,9 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 	.pg-soporte .t0 h2 { font-size: 30px; }
 	.reto-tarjeta { padding: 28px 22px; }
 	.reto-tarjeta h2, .pg-empresas .s-marca-ve h2, .pg-empresas .s-incluye h2 { font-size: 30px; }
-	.premio { font-size: 22px; }
-	.premio span { font-size: 17px; }
+	.premio { font-size: 21px; }
+	.premio-gratis { display: block; font-size: 19px; }
+	.premio-condicion { font-size: 17px; }
 	.incluye { grid-template-columns: minmax(0, 1fr); }
 	.tarjeta-correo a { font-size: 24px; }
 	.qr, .qr.android { width: 150px; }

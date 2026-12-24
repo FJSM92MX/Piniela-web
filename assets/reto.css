@@ -14,9 +14,9 @@
 /* Entrada */
 .pg-reto .heroe { background: var(--verde-oscuro); color: #fff; padding: 44px 0 40px; }
 .pg-reto .heroe h1 { color: #fff; font-family: var(--condensada); font-size: 44px; line-height: 1.1em; padding-bottom: 12px; }
-.pg-reto .heroe .lema { color: #fff; font-size: 22px; line-height: 1.4em; font-weight: 600; }
+.pg-reto .heroe .lema { display: block; max-width: 560px; background: var(--menta-claro); color: var(--verde-oscuro); font-size: 22px; line-height: 1.35em; font-weight: 700; border-radius: 12px; padding: 10px 18px; margin: 2px 0 10px; text-wrap: balance; }
 .pg-reto .heroe p { color: #fff; }
-.pg-reto .heroe .premio-linea { font-size: 19px; font-weight: 700; background: #fff; color: var(--verde-oscuro); border-radius: 16px; padding: 14px 18px; margin: 6px 0 18px; display: block; max-width: 560px; }
+.pg-reto .heroe .premio-linea { font-size: 24px; line-height: 1.3em; font-weight: 700; background: #fff; color: var(--verde-oscuro); border-radius: 16px; padding: 14px 18px; margin: 6px 0 18px; display: block; max-width: 560px; }
 .pg-reto .heroe .acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 4px 0 18px; }
 .pg-reto .heroe .insignias { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .pg-reto .heroe .insignias img { height: 52px; width: auto; }
@@ -97,7 +97,9 @@
 
 /* Cómo entrar, arriba y a la vista (borrador 20-dic-2026) */
 .pg-reto .heroe-dos { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.pg-reto .heroe .premio-linea span { display: block; font-size: 15px; font-weight: 500; padding-top: 4px; }
+.pg-reto .heroe .premio-linea .junto { white-space: nowrap; }
+@media (max-width: 359px) { .pg-reto .heroe .premio-linea .junto { white-space: normal; } }
+.pg-reto .heroe .premio-linea .chico { display: block; font-size: 16px; line-height: 1.45em; font-weight: 500; padding-top: 6px; }
 .pg-reto .heroe .acciones { margin-bottom: 8px; }
 .pg-reto .como-entrar { background: #fff; color: var(--texto); border-radius: 18px; padding: 18px 20px 14px; box-shadow: 0 7px 10px rgba(0, 0, 0, 0.12); }
 .pg-reto .como-entrar h2 { font-size: 26px; padding-bottom: 6px; color: var(--verde-oscuro); }
@@ -121,10 +123,11 @@
 	.pg-reto .bloque { padding: 34px 0; }
 	.pg-reto .heroe { padding: 30px 0 28px; }
 	.pg-reto .heroe h1 { font-size: 30px; padding-bottom: 6px; }
-	.pg-reto .heroe .lema { display: none; }
+	.pg-reto .heroe .lema { font-size: 19px; padding: 9px 16px; margin: 4px 0 10px; }
 	.pg-reto .como-entrar { padding: 14px 16px 10px; }
 	.pg-reto .como-entrar h2 { font-size: 22px; }
-	.pg-reto .heroe .premio-linea { font-size: 17px; }
+	.pg-reto .heroe .premio-linea { font-size: 24px; margin-top: 0; }
+	.pg-reto .heroe .premio-linea .chico { font-size: 15px; }
 	.pg-reto h2 { font-size: 28px; }
 	.pg-reto .intro { font-size: 17px; }
 	.pg-reto .escala th, .pg-reto .escala td { font-size: 15px; padding: 10px 12px; }
