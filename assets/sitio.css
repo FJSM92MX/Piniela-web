@@ -254,6 +254,7 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 .entrada-contenido { font-size: 16px; line-height: 130%; }
 .entrada-contenido p { line-height: 130%; }
 .entrada-contenido h1, .entrada-contenido h2, .entrada-contenido h3, .entrada-contenido h4 { line-height: 150%; padding-top: 6px; }
+.entrada-contenido .como-h1 { font-size: 30px; } /* título repetido de las notas viejas: antes era un <h1>, mide lo mismo (26-dic-2026) */
 .entrada-contenido img { border-radius: 32px; }
 .entrada-contenido ul, .entrada-contenido ol { line-height: 1.5em; }
 .entrada-contenido li { margin-bottom: 4px; }
@@ -518,5 +519,8 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 
 /* Fondos con patrón (imágenes verificadas) */
 .pg-inicio .s10, .pg-empresas .s0 { background-image: url('/wp-content/uploads/2025/07/mobile-app_89.png'); background-size: cover; background-repeat: no-repeat; }
+/* Cabeza de Empresas en pantalla ancha: el verde crece con su contenido. El corte blanco del dibujo (el 19 % de abajo) queda siempre
+   debajo del botón: 123.5 % = 1 / 0.81. */
+@media (min-width: 981px) { .pg-empresas .s0 { background-size: auto calc(123.5% - 2.2vw); background-position: center top; } }
 .descarga, .pg-inicio .s17 { background-image: url('/wp-content/uploads/2025/07/mobile-app_85.png'); background-size: cover; background-repeat: no-repeat; background-position: center top; }
 .pg-soporte .s0 { background-image: url('/wp-content/uploads/2025/07/mobile-app_49.png'), linear-gradient(180deg, #f7f5ff 0%, #ffffff 100%); background-size: cover; background-repeat: no-repeat; background-position: center; }
