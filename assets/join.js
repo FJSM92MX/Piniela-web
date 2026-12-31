@@ -3,18 +3,21 @@
    Qué hace al cargar:
    - Android: arma intent://join/<id>#Intent;scheme=lapiniela;package=com.lapiniela.app;S.browser_fallback_url=<Google Play>;end.
      Con Piniela instalada abre la quiniela en la app; sin ella, Chrome manda solo a Google Play.
-   - iPhone y iPad: intenta lapiniela://join/<id>. Si a los 2.5 s la página sigue a la vista (la app no se abrió), manda a App Store.
+   - iPhone y iPad (31-dic-2026): NO intenta nada sola y NUNCA manda sola a App Store. Muestra el botón verde, la descarga y qué hacer
+     al terminar de instalar. El botón usa exp+la-piniela://join/<id>, porque la app de iPhone (1.5.0 y 1.5.1) no tiene registrado
+     lapiniela:// (en app.json, ios.infoPlist.CFBundleURLTypes tapó a «scheme»): con lapiniela:// Safari no abre nada.
+     Con /.well-known/apple-app-site-association, el iPhone abre la app directo y esta página ni se ve.
    - Computadora: no intenta nada; muestra los pasos, el nombre, el código QR y las dos tiendas.
    - Dentro de Instagram, Facebook, TikTok o LinkedIn (iPhone y Android) no intenta solo: muestra el botón y el aviso.
    El intento automático se hace una sola vez por pestaña (sessionStorage), para no rebotar a la tienda al regresar con «Atrás».
    ?abrir=no apaga el intento automático. ?prueba=1 no navega: escribe en <html data-prueba-*> lo que habría hecho (para pruebas).
-   La app 1.5.0 entiende lapiniela://join/<id> (ruta app/join/[quinielaId].tsx); NO entiende lapiniela://join?id=<id>. */
+   En Android la app 1.5.0 entiende lapiniela://join/<id> (ruta app/join/[quinielaId].tsx); NO entiende lapiniela://join?id=<id>. */
 (function () {
 	'use strict';
-	var APP_STORE = 'https://apps.apple.com/mx/app/piniela/id6748330853';
 	var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.lapiniela.app&hl=es_MX';
 	var PAQUETE_ANDROID = 'com.lapiniela.app';
-	var ESPERA_IPHONE_MS = 2500; // deja tiempo de tocar «Abrir» si Safari pregunta «¿Abrir en Piniela?»
+	var ESQUEMA_IPHONE = 'exp+la-piniela'; // el único propio de Piniela que trae la app de iPhone publicada; no cambiar sin revisar su Info.plist
+	var ESPERA_AVISO_MS = 2500; // tras tocar el botón en iPhone: si la página sigue a la vista, decir qué hacer (sin mandar a ningún lado)
 
 	var raiz = document.documentElement;
 	var ruta = window.location.pathname || '';
@@ -104,7 +107,7 @@
 	if (sinId) sinId.hidden = true;
 
 	var consulta = pin ? '?pin=' + encodeURIComponent(pin) : '';
-	var esquema = 'lapiniela://join/' + id + consulta;
+	var esquema = ESQUEMA_IPHONE + '://join/' + id + consulta;
 	var intent = 'intent://join/' + id + consulta + '#Intent;scheme=lapiniela;package=' + PAQUETE_ANDROID +
 		';S.browser_fallback_url=' + encodeURIComponent(GOOGLE_PLAY) + ';end';
 	var destino = esAndroid ? intent : esquema;
@@ -119,11 +122,24 @@
 	};
 	var decir = function (texto) { if (estado) { estado.textContent = texto; estado.hidden = false; } };
 
-	// ---- Intento automático (una vez por pestaña) ----
+	// ---- iPhone: nada automático; solo se explica qué pasó si el botón no abrió la app ----
+	if (esIphone) {
+		for (i = 0; i < enlaces.length; i++) enlaces[i].addEventListener('click', function (ev) {
+			if (prueba) { ev.preventDefault(); raiz.setAttribute('data-prueba-toque', destino); }
+			window.setTimeout(function () {
+				if (document.hidden) return;
+				decir('¿No se abrió? Si no tienes Piniela, descárgala aquí abajo y vuelve a tocar el enlace.' +
+					(enAppSocial ? ' Si ya la tienes, abre esta página en Safari.' : ''));
+			}, ESPERA_AVISO_MS);
+		});
+		if (enAppSocial) decir('Toca «Abrir la quiniela en Piniela». Si no pasa nada, abre esta página en Safari.');
+		return;
+	}
+
+	// ---- Android: intento automático (una vez por pestaña) ----
 	if (plataforma === 'compu' || sinAuto) return;
-	// Navegadores internos (Instagram, Facebook, TikTok…): no se intenta solo en ninguno de los dos teléfonos. En iPhone lo bloquean;
-	// en Android su WebView puede cambiar la página por un error «ERR_UNKNOWN_URL_SCHEME» y la persona pierde los pasos (revisión 20-dic).
-	if (enAppSocial) { decir('Toca «Abrir la quiniela en Piniela». Si no pasa nada, abre esta página en ' + (esIphone ? 'Safari' : 'Chrome') + '.'); return; }
+	// Navegadores internos (Instagram, Facebook, TikTok…): no se intenta solo. En Android su WebView puede cambiar la página por un error «ERR_UNKNOWN_URL_SCHEME» y la persona pierde los pasos (revisión 20-dic).
+	if (enAppSocial) { decir('Toca «Abrir la quiniela en Piniela». Si no pasa nada, abre esta página en Chrome.'); return; }
 	var llave = 'piniela-join-intento-' + id;
 	try {
 		if (!prueba && window.sessionStorage.getItem(llave)) { decir('Si Piniela no se abrió, toca el botón verde.'); return; }
@@ -133,17 +149,5 @@
 	// Al volver con «Atrás» desde la tienda (página restaurada de la memoria del navegador) no dejar el aviso viejo de «Te llevamos a App Store…».
 	window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) decir('Si Piniela no se abrió, toca el botón verde.'); });
 	decir('Abriendo Piniela…');
-	if (esAndroid) { ir(intent, 'intento'); return; }
-
-	// iPhone: si la app se abre, la página se oculta y se cancela el envío a App Store.
-	var seFue = false;
-	var marcar = function () { seFue = true; };
-	document.addEventListener('visibilitychange', function () { if (document.hidden) marcar(); });
-	window.addEventListener('pagehide', marcar);
-	ir(esquema, 'intento');
-	window.setTimeout(function () {
-		if (seFue || document.hidden) { decir('Si Piniela no se abrió, toca el botón verde.'); return; }
-		decir('No encontramos Piniela en este teléfono. Te llevamos a App Store…');
-		ir(APP_STORE, 'tienda');
-	}, ESPERA_IPHONE_MS);
+	ir(intent, 'intento');
 })();
