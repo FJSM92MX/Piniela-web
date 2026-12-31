@@ -524,3 +524,19 @@ figcaption { font-size: 13px; color: #888; text-align: center; margin-top: 6px; 
 @media (min-width: 981px) { .pg-empresas .s0 { background-size: auto calc(123.5% - 2.2vw); background-position: center top; } }
 .descarga, .pg-inicio .s17 { background-image: url('/wp-content/uploads/2025/07/mobile-app_85.png'); background-size: cover; background-repeat: no-repeat; background-position: center top; }
 .pg-soporte .s0 { background-image: url('/wp-content/uploads/2025/07/mobile-app_49.png'), linear-gradient(180deg, #f7f5ff 0%, #ffffff 100%); background-size: cover; background-repeat: no-repeat; background-position: center; }
+
+/* ---------- Parte 5 (30-dic-2026): Quiénes somos, firma y aviso de fecha en las notas ---------- */
+.pg-quienes .s { padding: 3% 0 4%; }
+.pg-quienes .fila { display: block; }
+.pg-quienes .quienes { max-width: 760px; font-size: 16px; line-height: 1.7em; }
+.pg-quienes .quienes h1 { font-size: 40px; padding-bottom: 6px; }
+.pg-quienes .quienes h2 { font-size: 24px; padding: 26px 0 8px; scroll-margin-top: 80px; }
+.pg-quienes .ver-mas a { font-weight: 600; margin-right: 18px; }
+.pg-quienes .dato { background: #e9f6ee; border: 1px solid #cdeedb; border-radius: 16px; padding: 14px 18px; margin-bottom: 10px; font-size: 18px; color: var(--verde-oscuro); }
+.pg-quienes .dato a { color: var(--verde-oscuro); font-weight: 700; }
+.entrada-cabecera .firma { padding-bottom: 0; }
+.aviso-fecha { background: #e9f6ee; border: 1px solid #cdeedb; border-left: 5px solid var(--verde); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; color: var(--verde-oscuro); }
+.aviso-fecha p { padding-bottom: 6px; }
+.aviso-fecha p:last-child { padding-bottom: 0; }
+.aviso-fecha a { color: var(--verde-oscuro); font-weight: 700; text-decoration: underline; }
+@media (max-width: 767px) { .pg-quienes .quienes h1 { font-size: 30px; } }
