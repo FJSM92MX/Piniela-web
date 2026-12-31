@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["B74758FDFS.com.piniela.lapiniela"],
+        "appID": "B74758FDFS.com.piniela.lapiniela",
+        "components": [
+          { "/": "/join/?*", "comment": "Solo /join/<id>, con o sin ?pin=. No entra /join/ ni /join/?id=N: la app 1.5.0 no los entiende." }
+        ],
+        "paths": ["/join/?*"]
+      }
+    ]
+  }
+}
